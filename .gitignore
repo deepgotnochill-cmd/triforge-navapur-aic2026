@@ -1,0 +1,10 @@
+data_raw/
+*.csv
+*.zip
+*.npy
+*.npz
+*_ckpt/
+catboost_info/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

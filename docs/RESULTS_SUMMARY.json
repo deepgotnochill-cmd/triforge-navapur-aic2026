@@ -1,0 +1,70 @@
+{
+  "team": "TRIFORGE",
+  "team_id": "AIC20260023",
+  "competition": "Navapur Food Delivery Time Prediction \u2014 AI Confluence 2026 (IIT Guwahati)",
+  "mode": "On-campus",
+  "standing_snapshot_2026_12_25_1724_IST": {
+    "on_campus_rank": 4,
+    "overall_rank": 8,
+    "public_best_rmse": 4.95221,
+    "submissions": 12
+  },
+  "dataset": {
+    "train_rows": 77382,
+    "test_rows": 33061,
+    "total_rows": 110443,
+    "test_fraction": 0.2993
+  },
+  "verified_cv_progression": [
+    {
+      "version": "base_55m (ridge)",
+      "cv_rmse": 4.972172,
+      "notes": "Linear Ridge baseline"
+    },
+    {
+      "version": "V19_CONSERVATIVE",
+      "cv_rmse": 4.965041,
+      "notes": "Multi-model conservative stack"
+    },
+    {
+      "version": "V20_best_clean (raw)",
+      "cv_rmse": 4.961112,
+      "notes": "Physics + unmixing + river"
+    },
+    {
+      "version": "V21_IST_STACK",
+      "cv_rmse": 4.9589,
+      "notes": "+5:30 IST fix on Z timestamps, 5/5 folds vs V19"
+    },
+    {
+      "version": "V20 clip [6, 182]",
+      "cv_rmse": 4.957087,
+      "notes": "Verified target-range clip (-0.004025)"
+    },
+    {
+      "version": "V22_IST_SUPERSTACK",
+      "cv_rmse": 4.955639,
+      "notes": "Global Ridge100(V20+IST Cat/LGB) + in-fold sine river"
+    },
+    {
+      "version": "V21_MOBILE",
+      "cv_rmse": 4.955433,
+      "notes": "V20 + in-fold smooth-sine river + clip (5/5 folds)"
+    },
+    {
+      "version": "V23_GROUPBLEND_RIVER",
+      "cv_rmse": 4.954685,
+      "notes": "Best verified strictly in-fold CV (4/5 folds vs V20 clip)"
+    },
+    {
+      "version": "V24 (rejected)",
+      "cv_rmse": 6.08034,
+      "notes": "Unconstrained bridge collapse [16.4, 16.4, 16.64]"
+    },
+    {
+      "version": "V25_PROVEN_T4",
+      "cv_rmse": null,
+      "notes": "Fixed bounded bridges [16.6064, 16.5288, 16.4342] + physics-residual GBDTs; ready for Kaggle T4"
+    }
+  ]
+}
